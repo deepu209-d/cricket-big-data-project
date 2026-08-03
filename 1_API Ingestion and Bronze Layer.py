@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "5"
+# ///
 # DBTITLE 1,Import the Required Library
  import requests
  import json
@@ -20,7 +24,7 @@ base_path='/Volumes/workspace/default/cricket_api_project'
 API_KEY='c1567b46-cf99-4867-9756-333ef0dd5ef4'
 API_URL=f"https://api.cricapi.com/v1/countries?apikey=c1567b46-cf99-4867-9756-333ef0dd5ef4&offset=0"
 
-response =requests.get(api_url)
+response =requests.get(API_URL)
 response.raise_for_status()
 
 api_data = response.json()
@@ -43,7 +47,7 @@ with open(raw_file_path,'w')as file:
 
 # DBTITLE 1,CREATE BRONZE LAYER DATAFRAME OR TABLE
 bronze_data=[{
-    "source_api":api_url,
+    "source_api":API_URL,
     "raw_json":json.dumps(api_data),
     "ingestion_time":None
 }]
